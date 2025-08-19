@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách danh mục</title>
+</head>
+<body>
+<h1>Danh sách danh mục</h1>
+<a th:href="@{/categories/add}">Thêm mới</a>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên danh mục</th>
+        <th>Mô tả</th>
+    </tr>
+    <tr th:each="c : ${categories}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.categoryName}"></td>
+        <td th:text="${c.description}"></td>
+    </tr>
+</table>
+</body>
+</html>

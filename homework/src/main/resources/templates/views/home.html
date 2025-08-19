@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+</head>
+<body>
+<h1>Danh sách sản phẩm</h1>
+
+<form th:action="@{/products/home}" method="get">
+  <input type="text" name="keyword" placeholder="Tìm theo tên" th:value="${keyword}">
+  <select name="categoryId">
+    <option th:value=""
+            th:selected="${selectedCategory == null}">Tất cả danh mục</option>
+    <option th:each="c : ${categories}"
+            th:value="${c.id}"
+            th:text="${c.categoryName}"
+            th:selected="${selectedCategory == c.id}">
+    </option>
+  </select>
+  <button type="submit">Tìm kiếm</button>
+</form>
+
+<table border="1">
+  <tr>
+    <th>Tên sản phẩm</th>
+    <th>Giá</th>
+    <th>Kho</th>
+    <th>Danh mục</th>
+  </tr>
+  <tr th:each="p : ${products}">
+    <td th:text="${p.productName}"></td>
+    <td th:text="${p.price}"></td>
+    <td th:text="${p.stock}"></td>
+    <td th:text="${p.category.categoryName}"></td>
+  </tr>
+</table>
+
+</body>
+</html>

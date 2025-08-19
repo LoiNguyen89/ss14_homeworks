@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Xác nhận đơn hàng</title>
+</head>
+<body>
+<h2>Xác nhận đơn hàng</h2>
+
+<p>Xin chào, <b th:text="${user.username}"></b></p>
+<p>SĐT: <span th:text="${user.phone}"></span></p>
+
+<form th:action="@{/order/place}" method="post">
+    <label>Địa chỉ nhận hàng:</label>
+    <input type="text" name="address" required/>
+    <br/><br/>
+
+    <h3>Giỏ hàng</h3>
+    <table border="1">
+        <tr>
+            <th>Sản phẩm</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+        </tr>
+        <tr th:each="item : ${cart}">
+            <td th:text="${item.product.productName}"></td>
+            <td th:text="${item.product.price}"></td>
+            <td th:text="${item.quantity}"></td>
+            <td th:text="${item.product.price * item.quantity}"></td>
+        </tr>
+    </table>
+
+    <br/>
+    <button type="submit">Đặt hàng</button>
+</form>
+</body>
+</html>

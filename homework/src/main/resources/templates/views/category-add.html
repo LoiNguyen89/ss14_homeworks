@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm danh mục</title>
+</head>
+<body>
+<h1>Thêm danh mục mới</h1>
+<form th:action="@{/categories/add}" th:object="${category}" method="post">
+    <label>Tên danh mục:</label>
+    <input type="text" th:field="*{categoryName}"/>
+    <p th:if="${#fields.hasErrors('categoryName')}" th:errors="*{categoryName}"></p>
+    <br/>
+
+    <label>Mô tả:</label>
+    <input type="text" th:field="*{description}"/>
+    <p th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+    <br/>
+
+    <button type="submit">Lưu</button>
+</form>
+<a th:href="@{/categories}">Quay lại danh sách</a>
+</body>
+</html>

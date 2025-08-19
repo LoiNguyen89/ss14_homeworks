@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt hàng thành công</title>
+</head>
+<body>
+<h2>Đặt hàng thành công!</h2>
+<p>Mã đơn hàng: <b th:text="${order.id}"></b></p>
+<p>Tổng tiền: <b th:text="${order.totalPrice}"></b></p>
+<a th:href="@{/products}">Tiếp tục mua hàng</a>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thống kê</title>
+</head>
+<body>
+<h2>📊 Thống kê tháng hiện tại</h2>
+
+<p><strong>Tổng doanh thu:</strong> <span th:text="${totalRevenue}"></span> VND</p>
+<p><strong>Tổng sản phẩm đã bán:</strong> <span th:text="${totalProducts}"></span></p>
+
+<h3>Sản phẩm bán chạy nhất</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Tên sản phẩm</th>
+        <th>Số lượng bán</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="entry : ${bestSellers}">
+        <td th:text="${entry.key}"></td>
+        <td th:text="${entry.value}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
